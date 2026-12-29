@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussion of the proposal and the plan
+    url: https://github.com/attchain/attentionchain/discussions
+    about: Questions, objections and ideas go to the central repository's Discussions. Issues here are for errors.

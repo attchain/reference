@@ -1,0 +1,31 @@
+name: Problem in the plan, specification or code
+description: Something wrong, unclear or missing. For a passage you had to guess at, start the title with "Spec unclear:".
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: File and section, for example "PLAN.md, 0.1 step 3".
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or unclear
+      description: Quote the passage, and say what is wrong with it or what you had to guess.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: Optional.
+    validations:
+      required: false
+  - type: input
+    id: model
+    attributes:
+      label: Written with a model?
+      description: If a model wrote or found this, name it, for example "Claude Opus 5.5". Leave empty if not.
+    validations:
+      required: false

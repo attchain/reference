@@ -1,0 +1,393 @@
+{
+ "about": "SPEC §2: the constants, the default network parameters, and sets that are accepted or refused (§2.3). Each case starts from the default set, takes out the names in `remove`, then gives the names in `set` their values. Amounts are in atoms; prices are as stored, multiplied by PRICE_ONE = 2^32. Integers are decimal strings (digits only, no leading zeros), so a value that is not an integer cannot be written here; implementations test that with their own input format. The cases test the two checks of §2.3; step 8 adds a third, under which some cases accepted here will be refused.",
+ "constants": {
+  "PROTOCOL_VERSION": "1",
+  "WINDOW_LENGTH": "10",
+  "ATOMS_PER_CRED": "100000000",
+  "PRICE_ONE": "4294967296",
+  "MAX_PRICE": "4294967296000000000000000",
+  "UNIT_BYTES": "256",
+  "BASE_UNITS": "4",
+  "MAX_BODY": "8192",
+  "MAX_UNITS": "36",
+  "WEIGHT_PER_LEDGER_BYTE": "8",
+  "MAX_BLOCK_WEIGHT": "4194304",
+  "SPACE_TARGET": "2097152",
+  "WINDOW_LIMIT": "429496729",
+  "HEIGHT_LIMIT": "4294967290",
+  "TRANCHE_OFFSETS": [
+   "144",
+   "6",
+   "2"
+  ]
+ },
+ "default": {
+  "BLOCK_CRED": "10000000000",
+  "BLOCK_CRED_MATURITY": "100",
+  "COLLECT_MATURITY": "6",
+  "DECAY_HALFLIFE": "2102400",
+  "MIN_CHANNEL_FLOOR": "4294967296000000",
+  "SPACE_FEE_FLOOR": "107374182400",
+  "CHANNEL_FEE": "10000000000",
+  "REPLAY_WINDOWS": "1008",
+  "DUST_LIMIT": "20000"
+ },
+ "cases": [
+  {
+   "about": "the values of §2.2",
+   "set": {},
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "BLOCK_CRED at its lowest",
+   "set": {
+    "BLOCK_CRED": "1"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "BLOCK_CRED at its highest: in range, but refused by the supply check",
+   "set": {
+    "BLOCK_CRED": "9223372036854775807"
+   },
+   "remove": [],
+   "result": "params-supply"
+  },
+  {
+   "about": "BLOCK_CRED below its range",
+   "set": {
+    "BLOCK_CRED": "0"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "BLOCK_CRED above its range",
+   "set": {
+    "BLOCK_CRED": "9223372036854775808"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "BLOCK_CRED_MATURITY at its lowest",
+   "set": {
+    "BLOCK_CRED_MATURITY": "0"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "BLOCK_CRED_MATURITY at its highest",
+   "set": {
+    "BLOCK_CRED_MATURITY": "4294967289"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "BLOCK_CRED_MATURITY above its range",
+   "set": {
+    "BLOCK_CRED_MATURITY": "4294967290"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "COLLECT_MATURITY at its lowest",
+   "set": {
+    "COLLECT_MATURITY": "0"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "COLLECT_MATURITY at its highest",
+   "set": {
+    "COLLECT_MATURITY": "10"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "COLLECT_MATURITY above its range",
+   "set": {
+    "COLLECT_MATURITY": "11"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "DECAY_HALFLIFE at its lowest",
+   "set": {
+    "DECAY_HALFLIFE": "1"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "DECAY_HALFLIFE at its highest: in range, but refused by the supply check",
+   "set": {
+    "DECAY_HALFLIFE": "4294967289"
+   },
+   "remove": [],
+   "result": "params-supply"
+  },
+  {
+   "about": "DECAY_HALFLIFE below its range",
+   "set": {
+    "DECAY_HALFLIFE": "0"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "DECAY_HALFLIFE above its range",
+   "set": {
+    "DECAY_HALFLIFE": "4294967290"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "MIN_CHANNEL_FLOOR at its lowest",
+   "set": {
+    "MIN_CHANNEL_FLOOR": "4294967296"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "MIN_CHANNEL_FLOOR at its highest",
+   "set": {
+    "MIN_CHANNEL_FLOOR": "4294967296000000000000000"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "MIN_CHANNEL_FLOOR below its range",
+   "set": {
+    "MIN_CHANNEL_FLOOR": "4294967295"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "MIN_CHANNEL_FLOOR above its range",
+   "set": {
+    "MIN_CHANNEL_FLOOR": "4294967296000000000000001"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "SPACE_FEE_FLOOR at its lowest",
+   "set": {
+    "SPACE_FEE_FLOOR": "4294967296"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "SPACE_FEE_FLOOR at its highest",
+   "set": {
+    "SPACE_FEE_FLOOR": "4294967296000000000000000"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "SPACE_FEE_FLOOR below its range",
+   "set": {
+    "SPACE_FEE_FLOOR": "4294967295"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "SPACE_FEE_FLOOR above its range",
+   "set": {
+    "SPACE_FEE_FLOOR": "4294967296000000000000001"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "CHANNEL_FEE at its lowest",
+   "set": {
+    "CHANNEL_FEE": "1"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "CHANNEL_FEE at its highest",
+   "set": {
+    "CHANNEL_FEE": "9223372036854775807"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "CHANNEL_FEE below its range",
+   "set": {
+    "CHANNEL_FEE": "0"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "CHANNEL_FEE above its range",
+   "set": {
+    "CHANNEL_FEE": "9223372036854775808"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "REPLAY_WINDOWS at its lowest",
+   "set": {
+    "REPLAY_WINDOWS": "1"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "REPLAY_WINDOWS at its highest",
+   "set": {
+    "REPLAY_WINDOWS": "429496728"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "REPLAY_WINDOWS below its range",
+   "set": {
+    "REPLAY_WINDOWS": "0"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "REPLAY_WINDOWS above its range",
+   "set": {
+    "REPLAY_WINDOWS": "429496729"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "DUST_LIMIT at its lowest",
+   "set": {
+    "DUST_LIMIT": "1"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "DUST_LIMIT at its highest",
+   "set": {
+    "DUST_LIMIT": "9223372036854775807"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "DUST_LIMIT below its range",
+   "set": {
+    "DUST_LIMIT": "0"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "DUST_LIMIT above its range",
+   "set": {
+    "DUST_LIMIT": "9223372036854775808"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "the highest DECAY_HALFLIFE with BLOCK_CRED of one atom",
+   "set": {
+    "DECAY_HALFLIFE": "4294967289",
+    "BLOCK_CRED": "1"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "supply exactly at the limit: 2^61 x (3 x 2 + 2) = 2^64",
+   "set": {
+    "BLOCK_CRED": "2305843009213693952",
+    "DECAY_HALFLIFE": "2"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "supply one atom per block over the limit",
+   "set": {
+    "BLOCK_CRED": "2305843009213693953",
+    "DECAY_HALFLIFE": "2"
+   },
+   "remove": [],
+   "result": "params-supply"
+  },
+  {
+   "about": "supply at the limit with a half-life of one block: 2^64 / 5, rounded down",
+   "set": {
+    "BLOCK_CRED": "3689348814741910323",
+    "DECAY_HALFLIFE": "1"
+   },
+   "remove": [],
+   "result": "ok"
+  },
+  {
+   "about": "supply over the limit with a half-life of one block",
+   "set": {
+    "BLOCK_CRED": "3689348814741910324",
+    "DECAY_HALFLIFE": "1"
+   },
+   "remove": [],
+   "result": "params-supply"
+  },
+  {
+   "about": "a range is checked before the supply",
+   "set": {
+    "BLOCK_CRED": "9223372036854775807",
+    "DUST_LIMIT": "0"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "a missing parameter",
+   "set": {},
+   "remove": [
+    "DUST_LIMIT"
+   ],
+   "result": "params-range"
+  },
+  {
+   "about": "an unknown parameter",
+   "set": {
+    "EXTRA": "1"
+   },
+   "remove": [],
+   "result": "params-range"
+  },
+  {
+   "about": "a constant is not a network parameter",
+   "set": {
+    "WINDOW_LENGTH": "10"
+   },
+   "remove": [],
+   "result": "params-range"
+  }
+ ]
+}

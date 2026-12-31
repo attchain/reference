@@ -1,0 +1,2 @@
+# The vectors are compared byte for byte: never change their line endings.
+vectors/*.json -text

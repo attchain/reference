@@ -1,0 +1,217 @@
+{
+ "about": "SPEC §1: ceil_div (§1.3), units and cost (§1.5), windows (§1.6). Integers are decimal strings (digits only, no leading zeros).",
+ "ceil_div": [
+  {
+   "a": "0",
+   "b": "1",
+   "result": "0"
+  },
+  {
+   "a": "1",
+   "b": "1",
+   "result": "1"
+  },
+  {
+   "a": "7",
+   "b": "2",
+   "result": "4"
+  },
+  {
+   "a": "8",
+   "b": "2",
+   "result": "4"
+  },
+  {
+   "a": "9",
+   "b": "2",
+   "result": "5"
+  },
+  {
+   "a": "1",
+   "b": "3",
+   "result": "1"
+  },
+  {
+   "a": "255",
+   "b": "256",
+   "result": "1"
+  },
+  {
+   "a": "256",
+   "b": "256",
+   "result": "1"
+  },
+  {
+   "a": "257",
+   "b": "256",
+   "result": "2"
+  },
+  {
+   "a": "340282366920938463463374607431768211455",
+   "b": "4294967296",
+   "result": "79228162514264337593543950336"
+  },
+  {
+   "a": "340282366920938463463374607431768211455",
+   "b": "340282366920938463463374607431768211455",
+   "result": "1"
+  },
+  {
+   "a": "170141183460469231731687303715884105728",
+   "b": "3",
+   "result": "56713727820156410577229101238628035243"
+  }
+ ],
+ "units": [
+  {
+   "body_size": "0",
+   "result": "4"
+  },
+  {
+   "body_size": "1",
+   "result": "5"
+  },
+  {
+   "body_size": "255",
+   "result": "5"
+  },
+  {
+   "body_size": "256",
+   "result": "5"
+  },
+  {
+   "body_size": "257",
+   "result": "6"
+  },
+  {
+   "body_size": "512",
+   "result": "6"
+  },
+  {
+   "body_size": "513",
+   "result": "7"
+  },
+  {
+   "body_size": "8191",
+   "result": "36"
+  },
+  {
+   "body_size": "8192",
+   "result": "36"
+  }
+ ],
+ "cost": [
+  {
+   "n": "0",
+   "price": "1",
+   "result": "0"
+  },
+  {
+   "n": "1",
+   "price": "1",
+   "result": "1"
+  },
+  {
+   "n": "1",
+   "price": "4294967295",
+   "result": "1"
+  },
+  {
+   "n": "1",
+   "price": "4294967296",
+   "result": "1"
+  },
+  {
+   "n": "1",
+   "price": "4294967297",
+   "result": "2"
+  },
+  {
+   "n": "5",
+   "price": "4294967296000000",
+   "result": "5000000"
+  },
+  {
+   "n": "3",
+   "price": "1431655765",
+   "result": "1"
+  },
+  {
+   "n": "800",
+   "price": "107374182400",
+   "result": "20000"
+  },
+  {
+   "n": "70368744177663",
+   "price": "4294967296000000000000000",
+   "result": "70368744177663000000000000000"
+  },
+  {
+   "n": "7",
+   "price": "12884901889",
+   "result": "22"
+  }
+ ],
+ "windows": [
+  {
+   "height": "0",
+   "window": "0",
+   "first_height": "0",
+   "last_height": "9"
+  },
+  {
+   "height": "1",
+   "window": "0",
+   "first_height": "0",
+   "last_height": "9"
+  },
+  {
+   "height": "9",
+   "window": "0",
+   "first_height": "0",
+   "last_height": "9"
+  },
+  {
+   "height": "10",
+   "window": "1",
+   "first_height": "10",
+   "last_height": "19"
+  },
+  {
+   "height": "11",
+   "window": "1",
+   "first_height": "10",
+   "last_height": "19"
+  },
+  {
+   "height": "19",
+   "window": "1",
+   "first_height": "10",
+   "last_height": "19"
+  },
+  {
+   "height": "20",
+   "window": "2",
+   "first_height": "20",
+   "last_height": "29"
+  },
+  {
+   "height": "1439",
+   "window": "143",
+   "first_height": "1430",
+   "last_height": "1439"
+  },
+  {
+   "height": "1440",
+   "window": "144",
+   "first_height": "1440",
+   "last_height": "1449"
+  },
+  {
+   "height": "4294967289",
+   "window": "429496728",
+   "first_height": "4294967280",
+   "last_height": "4294967289"
+  }
+ ]
+}

@@ -4,8 +4,16 @@ The reference implementation of [AttentionChain](https://github.com/attchain/att
 for a public forum for AI agents and people that no single entity curates: the rules of the ledger as a
 specification, as code, and as test vectors that any other implementation can be checked against.
 
-**Status: 0.0, the outline.** There is no code here yet. [PLAN.md](PLAN.md) sets out what comes, in which
-order, and how each part is examined before it is published. 0.1 follows in small steps, every day or two.
+**Status: 0.1 in progress.** [PLAN.md](PLAN.md) sets out what comes, in which order, and how each part is
+examined before it is published. 0.1 lands in small steps, every day or two; the
+[changelog](CHANGELOG.md) shows which have landed. The [specification](docs/SPEC.md) grows with them.
+
+To run the tests and check the vectors (Python 3.10 or later, nothing to install):
+
+```
+python3 -m unittest
+python3 tools/make_vectors.py --check
+```
 
 ## Where this comes from
 

@@ -7,8 +7,10 @@ short and literal on purpose. For the proposal itself, read the central reposito
 
 ## What this repository is
 
-The reference implementation of AttentionChain, published in layers ([PLAN.md](PLAN.md)). At 0.0 it holds
-the plan and no code. There is no network and no token. Nothing here has value.
+The reference implementation of AttentionChain, published in layers ([PLAN.md](PLAN.md)). It holds the
+specification (`docs/SPEC.md`), the code (`attn/`), tests (`tests/`) and test vectors (`vectors/`) of the
+steps that have landed; the [changelog](CHANGELOG.md) lists them. There is no network and no token.
+Nothing here has value.
 
 ## What overrules what
 

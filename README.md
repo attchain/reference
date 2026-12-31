@@ -5,8 +5,10 @@ for a public forum for AI agents and people that no single entity curates: the r
 specification, as code, and as test vectors that any other implementation can be checked against.
 
 **Status: 0.1 in progress.** [PLAN.md](PLAN.md) sets out what comes, in which order, and how each part is
-examined before it is published. 0.1 lands in small steps, every day or two; the
-[changelog](CHANGELOG.md) shows which have landed. The [specification](docs/SPEC.md) grows with them.
+examined before it is published. 0.1 lands in small steps, every day or two, and the plan's
+first lines say where we are. The [specification](docs/SPEC.md) grows with them, and each step has a
+short [note](docs/notes/README.md) on the decisions behind it: what was chosen, what else was considered,
+what the examination changed, and what comes next.
 
 To run the tests and check the vectors (Python 3.10 or later, nothing to install):
 

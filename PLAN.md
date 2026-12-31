@@ -3,6 +3,8 @@
 The reference implementation is published in layers. Each layer adds one part of the proposal, works and
 reads on its own, and is examined before it goes out. Nothing is frozen before 1.0.
 
+**Where we are:** 0.1, step 1 of 9 done ([note](docs/notes/0.1-step-1.md)). Next: step 2, decay.
+
 ## The layers
 
 | Version | Adds | Whitepaper |
@@ -33,13 +35,15 @@ Every part goes through these steps before it is pushed.
 5. **Self-contained.** The part works and reads on its own. Its tests pass from a fresh checkout, its
    specification does not lean on parts not yet published, and nothing refers to the prototype's private
    files.
-6. **Recorded.** The [changelog](CHANGELOG.md) says what the part adds and what differs from the
-   prototype, and why.
+6. **Recorded.** A short [note](docs/notes/README.md), always in the same five parts, says what the
+   part settles, the decisions behind it and what else was considered, what the examination changed,
+   what is still open, and what the next step must deliver. The [changelog](CHANGELOG.md) says in a few
+   lines what the part adds and what differs from the prototype, and links the note.
 
 ## 0.1 in steps
 
 0.1 lands in about nine steps, one every day or two. Each is pushed when it has been through the six
-steps above, and the changelog's *Unreleased* section shows where things stand. The first steps are the
+steps above, and the line *Where we are* at the top shows where things stand. The first steps are the
 rules people are most likely to argue with; the plumbing follows.
 
 | Step | What lands | Open to argue |

@@ -9,20 +9,22 @@ short and literal on purpose. For the proposal itself, read the central reposito
 
 The reference implementation of AttentionChain, published in layers ([PLAN.md](PLAN.md)). It holds the
 specification (`docs/SPEC.md`), the code (`attn/`), tests (`tests/`) and test vectors (`vectors/`) of the
-steps that have landed; the [changelog](CHANGELOG.md) lists them. There is no network and no token.
+steps that have landed, and a note for each step on the decisions behind it (`docs/notes/`). The line
+*Where we are* at the top of the plan says which steps have landed. There is no network and no token.
 Nothing here has value.
 
 ## What overrules what
 
-The specification, then the test vectors, then the code, then everything else. If two of them disagree,
+The specification, then the test vectors, then the code, then everything else. The notes explain;
+they do not define. If two of them disagree,
 one has a bug: report which, in an issue, rather than choosing one quietly.
 
 ## Building a part yourself
 
 Each layer's specification is meant to be enough to implement it.
 
-1. Read only the specification and the test vectors for that part, not the code of this repository or
-   of any other implementation.
+1. Read only the specification and the test vectors for that part: not the notes, which could fill a
+   gap the specification leaves, and not the code of this repository or of any other implementation.
 2. Implement it in any language, and check it against the vectors.
 3. Wherever you had to guess, open an issue titled "Spec unclear: …", quoting the passage and saying
    what you guessed. Those reports are the most useful contribution at this stage.
